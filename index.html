@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Developer Portfolio</title>
+    <style>
+        /* Base Reset & Typography */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Simple, clean font */
+        }
+
+        body {
+            /* Clean Blue Gradient Background */
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* Left Hotbar (Sidebar) Styling */
+        .sidebar {
+            width: 250px;
+            background-color: rgba(0, 0, 0, 0.25); /* Semi-transparent to let gradient show */
+            padding: 2.5rem 0;
+            position: fixed;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            color: #6dd5ed;
+        }
+
+        .sidebar button {
+            background: transparent;
+            color: #e0e0e0;
+            border: none;
+            padding: 18px 30px;
+            text-align: left;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease; /* Smooth transition for hover effects */
+            width: 100%;
+        }
+
+        /* Hover Effect */
+        .sidebar button:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            padding-left: 40px; /* Slight indent animation */
+        }
+
+        /* Active Page Effect */
+        .sidebar button.active-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-left: 5px solid #6dd5ed;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Main Content Area Styling */
+        .main-content {
+            margin-left: 250px; /* Offset by sidebar width */
+            padding: 4rem 6rem;
+            flex: 1;
+        }
+
+        /* Page Sections */
+        section {
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.4s ease-out; /* Smooth fade when switching */
+        }
+
+        section.active-section {
+            display: block; /* Visible when active */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Text & Content Styling */
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            color: #6dd5ed; /* Light blue accent */
+            font-weight: 300;
+            border-bottom: 1px solid rgba(109, 213, 237, 0.3);
+            padding-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            color: #d1e8f5; /* Soft blue-white for easy reading */
+            max-width: 800px;
+        }
+
+        /* Portfolio Items / Media Cards */
+        .card {
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 10px;
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            max-width: 800px;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+            color: #ffffff;
+        }
+
+        .media-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px dashed rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            color: #a0c4d8;
+        }
+
+        .btn-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #6dd5ed;
+            text-decoration: none;
+            border: 1px solid #6dd5ed;
+            padding: 8px 20px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .btn-link:hover {
+            background: #6dd5ed;
+            color: #0f2027;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>PORTFOLIO</h2>
+        <button onclick="switchPage('home')" id="btn-home" class="active-btn">Home</button>
+        <button onclick="switchPage('java')" id="btn-java">Java</button>
+        <button onclick="switchPage('cpp')" id="btn-cpp">C++</button>
+        <button onclick="switchPage('lua')" id="btn-lua">Lua</button>
+    </div>
+
+    <div class="main-content">
+        
+        <section id="home" class="active-section">
+            <h1>About Me</h1>
+            <p>Welcome to my developer portfolio. I am a passionate programmer dedicated to creating efficient, scalable, and clean code.</p>
+            <p>My programming journey spans across multiple languages, allowing me to build everything from backend systems to high-performance game logic. When I'm not coding, I enjoy learning about new software architectures and improving my algorithmic problem-solving skills.</p>
+            <p>Feel free to navigate through the sidebar to view my specific experiences, projects, and media related to Java, C++, and Lua.</p>
+        </section>
+
+        <section id="java">
+            <h1>Java Experience</h1>
+            <p>Java is my go-to language for robust, object-oriented software design. I have experience building large-scale applications, managing memory through the JVM, and utilizing frameworks like Spring.</p>
+            
+            <div class="card">
+                <h3>Inventory Management System</h3>
+                <p>A full-stack enterprise application utilizing Java for the backend logic and REST API management.</p>
+                <div class="media-placeholder">
+                    [ Image / Screenshot of the Application goes here ]
+                </div>
+                <a href="#" class="btn-link">Download Source_Code.zip</a>
+            </div>
+        </section>
+
+        <section id="cpp">
+            <h1>C++ Experience</h1>
+            <p>My C++ experience is focused on high-performance computing, deep memory management, and system-level interactions. I enjoy the granular control C++ provides.</p>
+            
+            <div class="card">
+                <h3>Custom 2D Game Engine</h3>
+                <p>Built completely from scratch using modern C++ principles and OpenGL for rendering. Implemented custom memory allocators and physics logic.</p>
+                <div class="media-placeholder">
+                    [ Video clip of the engine running goes here ]
+                </div>
+                <a href="#" class="btn-link">View Documentation.pdf</a>
+            </div>
+        </section>
+
+        <section id="lua">
+            <h1>Lua Experience</h1>
+            <p>I utilize Lua primarily as a lightweight, embeddable scripting language. I have extensive experience using it for game development, particularly within environments like Roblox (Luau) and custom game engines.</p>
+            
+            <div class="card">
+                <h3>Roblox Combat Framework</h3>
+                <p>A highly modular and replicated combat system written in Luau, featuring custom hitboxes, lag compensation, and smooth animations.</p>
+                <div class="media-placeholder">
+                    [ Gameplay GIF goes here ]
+                </div>
+                <a href="#" class="btn-link">Read Developer Log.txt</a>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        function switchPage(pageId) {
+            // 1. Hide all sections
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                section.classList.remove('active-section');
+            });
+
+            // 2. Remove the 'active' highlight from all buttons
+            const buttons = document.querySelectorAll('.sidebar button');
+            buttons.forEach(button => {
+                button.classList.remove('active-btn');
+            });
+
+            // 3. Show the specific section that was clicked
+            document.getElementById(pageId).classList.add('active-section');
+
+            // 4. Highlight the specific button that was clicked
+            document.getElementById('btn-' + pageId).classList.add('active-btn');
+        }
+    </script>
+</body>
+</html>
